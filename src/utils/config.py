@@ -6,4 +6,9 @@ FPS = 60
 #Couleurs 
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
+ROUGE = (255, 0, 0)
+GRAY = (100, 100, 100)
 
+#Player
+VITESSE = 200
+VITESSE_BULLET = 1000
