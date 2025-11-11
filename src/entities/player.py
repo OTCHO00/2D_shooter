@@ -16,7 +16,7 @@ class Player(Entity):
         self.time_since_last_frame = 0
         self.shoot_cooldown = 0.2
         self.time_since_last_shot = 0
-
+ 
         self.animations = {
             "idle" : [pygame.image.load("assets/sprites/rifle/rifle8.png")],
             "walk" : [pygame.image.load("assets/sprites/rifle/rifle1.png"),
@@ -32,6 +32,10 @@ class Player(Entity):
                        pygame.image.load("assets/sprites/death/death002.png"),
                        pygame.image.load("assets/sprites/death/death003.png")]
         }
+
+        self.rect = self.animations["idle"][0].get_rect()
+        self.rect.x = self.position.x
+        self.rect.y = self.position.y
 
 
     
@@ -61,6 +65,7 @@ class Player(Entity):
             direction = direction.normalize()
         
         self.position += direction * VITESSE * dt
+        self.rect.center = self.position
 
         self.time_since_last_shot += dt
         buttons = pygame.mouse.get_pressed()
@@ -125,6 +130,7 @@ class Player(Entity):
         mx, my = pygame.mouse.get_pos()
         dx, dy = mx - self.position.x, my - self.position.y
         self.rotation = math.degrees(math.atan2(-dy, dx)) + 90
+        
 
     def draw(self, fenetre):
 

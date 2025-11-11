@@ -1,8 +1,10 @@
 import pygame, sys
 from world.wall import Wall
 from entities.player import Player
-from managers.entity_manager import EntityManager
 from utils.config import HAUTEUR, LARGEUR, FPS
+from managers.collision_manager import CollisionManager
+from managers.entity_manager import EntityManager
+
 
 class Game:
 
@@ -15,15 +17,16 @@ class Game:
         self.manager = EntityManager()
         self.running = True
 
+        self.walls = [
+                        Wall(0, 0, LARGEUR, 20), 
+                        Wall(0, HAUTEUR - 20, LARGEUR, 20), 
+                        Wall(LARGEUR - 20, 0, 20, HAUTEUR),
+                        Wall(0, 0, 20, HAUTEUR),
+                        Wall(400, 300, 100, 100)
+        ]               
+
     def run(self):
 
-
-        wall_haut = Wall(0, 0, LARGEUR, 20)
-        wall_bas = Wall(0, HAUTEUR - 20, LARGEUR, 20)
-        wall_droite = Wall(LARGEUR - 20, 0, 20, HAUTEUR)
-        wall_gauche = Wall(0, 0, 20, HAUTEUR)
-        wall_central = Wall(400, 300, 100, 100)
-        
         self.manager.add(self.player)
 
         while self.running:
@@ -40,5 +43,11 @@ class Game:
             self.manager.update_all(dt)
             self.fenetre.fill((0, 0, 0))
             self.manager.render_all(self.fenetre)
+            
+            for wall in self.walls:
+
+                wall.draw(self.fenetre)
+
+            CollisionManager.check_collision(self.player, self.walls)
+
             pygame.display.flip()
-            self.clock.tick(FPS)
